@@ -7,7 +7,7 @@ node = "22"
 # lint job installs these two from here, so they are exact: Renovate's mise
 # manager opens a PR per release.
 shellcheck = "0.11.0"
-shfmt = "3.14.1"
+shfmt = "3.15.0"
 
 [env]
 # Stop ad-hoc `uv run`/`uv sync` from rewriting uv.lock as a side effect. This
