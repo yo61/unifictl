@@ -6,7 +6,7 @@ node = "22"
 # linters here so the hooks find them without a separate manual install. CI's
 # lint job installs these two from here, so they are exact: Renovate's mise
 # manager opens a PR per release.
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 shfmt = "3.15.0"
 
 [env]
