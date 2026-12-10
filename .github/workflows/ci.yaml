@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       # No python-version: uv takes it from .python-version, the one pin.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           # Distinguishes this job's cache key from the matrix job on the same Python. Without
@@ -33,14 +33,14 @@ jobs:
       - run: uv sync --locked
       # shellcheck and shfmt at the versions mise.toml pins, so CI and local hooks run the same
       # binaries. uv comes from setup-uv; env: false keeps mise.toml's [env] out of later steps.
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78  # v5.3.0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
           install_args: shellcheck shfmt
           env: false
       # Runs the hooks from .pre-commit-config.yaml rather than repeating them here, so local
       # and CI cannot drift. commitlint is a commit-msg hook and pytest a pre-push one, so
       # --all-files skips both; the Conventional Commits job and check-matrix cover them.
-      - uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3  # v3.1.1
+      - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2  # v3.1.2
         env:
           # renovate: datasource=github-releases depName=j178/prek extractVersion=^v(?<version>.+)$
           PREK_VERSION: 0.6.0
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
           python-version: ${{ matrix.python-version }}
