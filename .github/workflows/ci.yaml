@@ -35,7 +35,7 @@ jobs:
       # binaries. uv comes from setup-uv; env: false keeps mise.toml's [env] out of later steps.
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01  # v5.6.2
         with:
-          install_args: shellcheck shfmt
+          install_args: shellcheck shfmt github:jdx/arbitre
           env: false
       # Runs the hooks from .pre-commit-config.yaml rather than repeating them here, so local
       # and CI cannot drift. commitlint is a commit-msg hook and pytest a pre-push one, so
@@ -44,9 +44,9 @@ jobs:
         env:
           # renovate: datasource=github-releases depName=j178/prek extractVersion=^v(?<version>.+)$
           PREK_VERSION: 0.6.2
-          # jactionlint's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md); local
+          # arbitre's online rules (yo61/global decisions/2026-10-17-retire-zizmor.md); local
           # hooks stay offline.
-          JACTIONLINT_ONLINE: 1
+          ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
         with:
           prek-version: ${{ env.PREK_VERSION }}
